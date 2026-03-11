@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="recipeApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Recipe Explorer - Categories</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #c7c4c4; /* soft color background */
+            min-height: 100vh;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 50px;
+            color: #d35400;
+            text-shadow: 1px 1px 2px #aaa;
+        }
+
+        .category {
+            margin: 50px auto;
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .category h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+            color: #452d46;
+        }
+
+        .dishes {
+            display: flex;
+            justify-content: center;
+            gap: 60px; /* increased gap for more space */
+            flex-wrap: wrap;
+        }
+
+        .dish {
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .dish img {
+            width: 300px;   /* increased width */
+            height: 220px;  /* increased height */
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #ff8c00;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .dish:hover {
+            transform: scale(1.05);
+        }
+
+        .dish-name {
+            margin-top: 10px;
+            font-size: 33px;  /* keep bold size */
+            font-weight: bold;
+            color: #e67e22;
+        }
+    </style>
+</head>
+<body ng-controller="categoriesCtrl">
+
+    <h1>Recipe Explorer - Categories</h1>
+
+    <div class="category" ng-repeat="cat in categories">
+        <h2>{{cat.name}}</h2>
+        <div class="dishes">
+            <div class="dish" ng-repeat="dish in cat.dishes" ng-click="goToRecipe(dish.page)">
+                <img ng-src="{{dish.img}}" alt="{{dish.name}}">
+                <div class="dish-name">{{dish.name}}</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        angular.module('recipeApp', [])
+        .controller('categoriesCtrl', function($scope){
+            $scope.categories = [
+                {
+                    name: "Starters",
+                    dishes: [
+                        {name: "Bruschetta", img: "https://static.wixstatic.com/media/2897d8_e5b05988be6a4bb78f004fd813880981~mv2.png/v1/fill/w_568,h_298,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/2897d8_e5b05988be6a4bb78f004fd813880981~mv2.png", page:"recipe3.html"},
+                        {name: "Spring Rolls", img: "https://svansoe.dk/wp-content/uploads/sites/4/2021/07/Springrolls.png", page:"recipe4.html"}
+                    ]
+                },
+                {
+                    name: "Drinks",
+                    dishes: [
+                        {name: "Mango Shake", img: "https://www.cubesnjuliennes.com/wp-content/uploads/2021/04/Mango-Smoothie-Recipe.jpg", page:"recipe5.html"},
+                        {name: "Lemonade", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0bfR8LwADxwIAgucGctfe8iYPt1Jl1q94SQ&s", page:"recipe6.html"}
+                    ]
+                },
+                {
+                    name: "Sweet",
+                    dishes: [
+                        {name: "Chocolate Cake", img: "https://media.istockphoto.com/id/1326149453/photo/dark-chocolate-cake-slice.jpg?s=612x612&w=0&k=20&c=KaZDGCl6ROSRiQfXNUd_AinfvWlv8K5bvPBSqPUXJfA=", page:"recipe7.html"},
+                        {name: "Tiramisu", img: "https://t4.ftcdn.net/jpg/03/46/17/09/360_F_346170975_ezUUoZgYQ7fbAPzEWYWQ44G9lf13Gcel.jpg", page:"recipe8.html"}
+                    ]
+                }
+            ];
+
+            $scope.goToRecipe = function(page){
+                window.location.href = page;
+            };
+        });
+    </script>
+
+</body>
+</html>
